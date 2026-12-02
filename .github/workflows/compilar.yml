@@ -1,0 +1,22 @@
+
+name: Compilar CODEQUIZ para Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Compilar CODEQUIZ
+        run: gcc codequiz.c -o CodeQuiz.exe -std=c11 -Wall
+
+      - name: Guardar ejecutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: CODEQUIZ-WINDOWS
+          path: CodeQuiz.exe
